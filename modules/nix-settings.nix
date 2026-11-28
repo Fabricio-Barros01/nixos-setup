@@ -12,8 +12,28 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 30d";
+    options = "--delete-older-than 3d";
   };
+
+
+  # -------------------------------------------------------------------
+  # ZRAM + Sintonia de Kernel para 8 GB de RAM
+  # Cria swap comprimida na propria RAM (zstd) antes de tocar no SSD.
+  # -------------------------------------------------------------------
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 100;
+    priority = 100;
+  };
+
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 150;          # Prioriza comprimir paginas na ZRAM em vez de descartar cache
+    "vm.page-cluster" = 0;          # ZRAM e RAM (acesso aleatorio), dispensa read-ahead de disco
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+  };
+
 
   # Pacotes unfree liberados (vscode, etc.)
   nixpkgs.config.allowUnfree = true;
