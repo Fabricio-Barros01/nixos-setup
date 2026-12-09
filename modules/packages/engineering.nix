@@ -19,6 +19,7 @@
 
     # Escritorio
     libreoffice-fresh
+    typst
   ];
 
   # OpenFOAM: NAO instalado via nixpkgs de proposito.
