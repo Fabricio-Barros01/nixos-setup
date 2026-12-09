@@ -51,10 +51,10 @@
   ## Journald
   ############################################################
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-    RuntimeMaxUse=200M
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "1G";
+    RuntimeMaxUse = "200M";
+  };
 
   ############################################################
   ## Ferramentas de Segurança
