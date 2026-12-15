@@ -11,6 +11,7 @@
     podman-desktop
     kubectl
     podman
+    zed-editor
 
     kitty
     ghostty
